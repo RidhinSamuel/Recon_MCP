@@ -88,6 +88,8 @@ uv run recon ui                        # activity log and connect guide
   3. Run `uv run recon validate`.
   4. Restart the MCP server.
 
+  For every field, using your own company's policies, and where to set `RECON_POLICY_DIR` in each tool, see [policies.md](policies.md).
+
 ## Project layout
 
 | Path | What it is |
