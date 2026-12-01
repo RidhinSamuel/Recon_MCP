@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "northwind",
+  "description": "Northwind's internal Claude Code plugins.",
+  "owner": {
+    "name": "Northwind platform team"
+  },
+  "plugins": [
+    {
+      "name": "recon",
+      "description": "Recon: checks releases, deploys and merges against Northwind policy before you act, and coaches you through what doesn't fit.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

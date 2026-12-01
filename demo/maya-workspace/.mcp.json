@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "recon": {
+      "command": "uv",
+      "args": ["run", "--directory", "../../backend", "recon", "mcp"],
+      "env": { "RECON_NOW": "2026-12-04T15:00", "RECON_PROJECT": "billing-service" }
+    }
+  }
+}

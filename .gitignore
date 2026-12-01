@@ -1,0 +1,15 @@
+# Local caches and build output
+.cache/
+backend/.venv/
+backend/data/
+**/__pycache__/
+.pytest_cache/
+ui/node_modules/
+ui/dist/
+
+# Planning-phase docs and assistant notes (kept locally, not published).
+# Anchored to the repo root so demo/maya-workspace/CLAUDE.md, which the demo needs, stays tracked.
+/context/
+/CLAUDE.md
+/WRITEUP.md
+/.claude/

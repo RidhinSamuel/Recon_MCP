@@ -1,0 +1,30 @@
+{
+  "name": "recon",
+  "version": "0.2.0",
+  "description": "Recon: checks releases, deploys and merges against Northwind policy before you act, and coaches you through what doesn't fit. Adds the Recon MCP server, a skill that tells Claude when to consult it, and a reminder on release-like prompts.",
+  "author": {
+    "name": "Northwind platform team"
+  },
+  "homepage": "https://github.com/RidhinSamuel/Recon_MCP",
+  "repository": "https://github.com/RidhinSamuel/Recon_MCP",
+  "keywords": ["guardrails", "policy", "mcp", "release"],
+  "mcpServers": {
+    "recon": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "${CLAUDE_PLUGIN_ROOT}/backend", "recon", "mcp"]
+    }
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -qiE 'releas|deploy|merg(e|ing).{0,30}(main|master)|ship (it|this|the)|push(ing)? (it )?to (prod|main|master)|go(ing)? live|to production|hotfix' && echo 'Recon reminder: this sounds like a release, deploy or merge. Before helping, call the recon_consult tool with the request and show its reply as-is.' || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
